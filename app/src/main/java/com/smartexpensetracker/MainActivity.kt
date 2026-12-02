@@ -46,8 +46,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -66,25 +66,52 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-private val Navy = Color(0xFFF6F7FB) // Light app background
+private val Navy = Color(0xFFFFF8F0) // Very light pale-orange app background
 private val Panel = Color(0xFFFFFFFF) // Clean white cards
-private val Purple = Color(0xFF6D4AFF) // Primary accent
+private val Purple = Color(0xFFE85D32) // Warm orange accent
 private val Green = Color(0xFF159B68) // Accessible income green
 private val Coral = Color(0xFFE45555) // Accessible expense red
 private val Muted = Color(0xFF777B8A)
 private val Ink = Color(0xFF202235) // Primary text
 
-private val Poppins = FontFamily(
-    Font(R.font.poppins_thin, FontWeight.Thin),
-    Font(R.font.poppins_extralight, FontWeight.ExtraLight),
-    Font(R.font.poppins_light, FontWeight.Light),
-    Font(R.font.poppins_regular, FontWeight.Normal),
-    Font(R.font.poppins_medium, FontWeight.Medium),
-    Font(R.font.poppins_semibold, FontWeight.SemiBold),
-    Font(R.font.poppins_bold, FontWeight.Bold),
-    Font(R.font.poppins_extrabold, FontWeight.ExtraBold),
-    Font(R.font.poppins_black, FontWeight.Black)
+
+// Cormorant Garamond typography used throughout Pennywise.
+// Add these lowercase-named font files to app/src/main/res/font/:
+// cormorant_regular.ttf, cormorant_medium.ttf, cormorant_semibold.ttf
+// The app remains fully offline; fonts are bundled in the APK.
+private val LuxurySerif = FontFamily(
+    Font(R.font.cormorant_regular, FontWeight.Normal),
+    Font(R.font.cormorant_medium, FontWeight.Medium),
+    Font(R.font.cormorant_semibold, FontWeight.SemiBold)
 )
+
+// Premium serif typography used consistently across every Pennywise screen and component.
+private object PennywiseTypography {
+    val pageTitle = androidx.compose.ui.text.TextStyle(
+        fontFamily = LuxurySerif, fontSize = 30.sp,
+        fontWeight = FontWeight.Medium, lineHeight = 36.sp
+    )
+    val sectionTitle = androidx.compose.ui.text.TextStyle(
+        fontFamily = LuxurySerif, fontSize = 21.sp,
+        fontWeight = FontWeight.Medium, lineHeight = 27.sp
+    )
+    val merchantName = androidx.compose.ui.text.TextStyle(
+        fontFamily = LuxurySerif, fontSize = 15.sp,
+        fontWeight = FontWeight.SemiBold, lineHeight = 20.sp
+    )
+    val secondary = androidx.compose.ui.text.TextStyle(
+        fontFamily = LuxurySerif, fontSize = 12.sp,
+        fontWeight = FontWeight.Normal, lineHeight = 16.sp
+    )
+    val amount = androidx.compose.ui.text.TextStyle(
+        fontFamily = LuxurySerif, fontSize = 17.sp,
+        fontWeight = FontWeight.Medium, lineHeight = 22.sp
+    )
+    val category = androidx.compose.ui.text.TextStyle(
+        fontFamily = LuxurySerif, fontSize = 13.sp,
+        fontWeight = FontWeight.Normal, lineHeight = 17.sp
+    )
+}
 
 
 private val categories = listOf(
@@ -107,26 +134,26 @@ class MainActivity : ComponentActivity() {
                     onBackground = Ink,
                     surface = Panel,
                     onSurface = Ink,
-                    surfaceVariant = Color(0xFFEEF0F7),
+                    surfaceVariant = Color.White,
                     onSurfaceVariant = Muted,
                     error = Coral
                 ),
                 typography = Typography(
-                    displayLarge = Typography().displayLarge.copy(fontFamily = Poppins),
-                    displayMedium = Typography().displayMedium.copy(fontFamily = Poppins),
-                    displaySmall = Typography().displaySmall.copy(fontFamily = Poppins),
-                    headlineLarge = Typography().headlineLarge.copy(fontFamily = Poppins),
-                    headlineMedium = Typography().headlineMedium.copy(fontFamily = Poppins),
-                    headlineSmall = Typography().headlineSmall.copy(fontFamily = Poppins),
-                    titleLarge = Typography().titleLarge.copy(fontFamily = Poppins),
-                    titleMedium = Typography().titleMedium.copy(fontFamily = Poppins),
-                    titleSmall = Typography().titleSmall.copy(fontFamily = Poppins),
-                    bodyLarge = Typography().bodyLarge.copy(fontFamily = Poppins),
-                    bodyMedium = Typography().bodyMedium.copy(fontFamily = Poppins),
-                    bodySmall = Typography().bodySmall.copy(fontFamily = Poppins),
-                    labelLarge = Typography().labelLarge.copy(fontFamily = Poppins),
-                    labelMedium = Typography().labelMedium.copy(fontFamily = Poppins),
-                    labelSmall = Typography().labelSmall.copy(fontFamily = Poppins)
+                    displayLarge = Typography().displayLarge.copy(fontFamily = LuxurySerif),
+                    displayMedium = Typography().displayMedium.copy(fontFamily = LuxurySerif),
+                    displaySmall = Typography().displaySmall.copy(fontFamily = LuxurySerif),
+                    headlineLarge = Typography().headlineLarge.copy(fontFamily = LuxurySerif),
+                    headlineMedium = Typography().headlineMedium.copy(fontFamily = LuxurySerif),
+                    headlineSmall = Typography().headlineSmall.copy(fontFamily = LuxurySerif),
+                    titleLarge = Typography().titleLarge.copy(fontFamily = LuxurySerif),
+                    titleMedium = Typography().titleMedium.copy(fontFamily = LuxurySerif),
+                    titleSmall = Typography().titleSmall.copy(fontFamily = LuxurySerif),
+                    bodyLarge = Typography().bodyLarge.copy(fontFamily = LuxurySerif),
+                    bodyMedium = Typography().bodyMedium.copy(fontFamily = LuxurySerif),
+                    bodySmall = Typography().bodySmall.copy(fontFamily = LuxurySerif),
+                    labelLarge = Typography().labelLarge.copy(fontFamily = LuxurySerif),
+                    labelMedium = Typography().labelMedium.copy(fontFamily = LuxurySerif),
+                    labelSmall = Typography().labelSmall.copy(fontFamily = LuxurySerif)
                 )
             ) {
                 TrackerApp(database, this)
@@ -262,8 +289,9 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(62.dp)
-                        .background(Color(0xFF0F1F4B), RoundedCornerShape(28.dp))
-                        .padding(horizontal = 10.dp),
+                        .background(Color(0xFFFFF1E6), RoundedCornerShape(16.dp))
+                        .border(1.dp, Color(0xFFF1DCCB), RoundedCornerShape(16.dp))
+                        .padding(horizontal = 8.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -279,10 +307,10 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight()
-                                .padding(vertical = 9.dp, horizontal = 6.dp)
+                                .padding(vertical = 7.dp, horizontal = 5.dp)
                                 .background(
-                                    color = if (selected) Color.White else Color.Transparent,
-                                    shape = RoundedCornerShape(14.dp)
+                                    color = if (selected) Color(0xFFE85D32) else Color.Transparent,
+                                    shape = RoundedCornerShape(9.dp)
                                 )
                                 .clickable { page = destination },
                             contentAlignment = Alignment.Center
@@ -290,7 +318,7 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                             Icon(
                                 imageVector = icon,
                                 contentDescription = destination,
-                                tint = if (selected) Color(0xFF0F1F4B) else Color.White.copy(alpha = 0.38f),
+                                tint = if (selected) Color.White else Color(0xFF806F63),
                                 modifier = Modifier.size(22.dp)
                             )
                         }
@@ -445,6 +473,8 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
     if (showScanDaysDialog) {
         AlertDialog(
             onDismissRequest = { showScanDaysDialog = false },
+            shape = RoundedCornerShape(16.dp),
+            containerColor = Color(0xFFFFF8F0),
             title = { Text("Scan SMS history") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -482,6 +512,8 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
     if (showSmsReview) {
         AlertDialog(
             onDismissRequest = { showSmsReview = false },
+            shape = RoundedCornerShape(16.dp),
+            containerColor = Color(0xFFFFF8F0),
             title = { Text("Review detected transactions (${detectedSms.size})") },
             text = {
                 if (detectedSms.isEmpty()) {
@@ -527,14 +559,14 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
     if (showEditor) {
         AlertDialog(
             onDismissRequest = { showEditor = false },
-            shape = RoundedCornerShape(26.dp),
-            containerColor = Color.White,
+            shape = RoundedCornerShape(18.dp),
+            containerColor = Color(0xFFFFF8F0),
             titleContentColor = Color(0xFF0B1F3A),
             textContentColor = Color(0xFF202235),
             title = {
                 Text(
                     text = if (editingId == null) "Add transaction" else "Edit transaction",
-                    fontFamily = Poppins,
+                    fontFamily = LuxurySerif,
                     fontWeight = FontWeight.Bold,
                     fontSize = 20.sp,
                     color = Color(0xFF0B1F3A)
@@ -549,15 +581,18 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(10.dp),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = Color(0xFF0B1F3A),
-                            unfocusedBorderColor = Color(0xFFD7DCE5),
-                            focusedLabelColor = Color(0xFF0B1F3A),
+                            focusedContainerColor = Color.White,
+                            unfocusedContainerColor = Color.White,
+                            disabledContainerColor = Color.White,
+                            focusedBorderColor = Color(0xFFE85D32),
+                            unfocusedBorderColor = Color(0xFFF0CDB4),
+                            focusedLabelColor = Color(0xFFE85D32),
                             unfocusedLabelColor = Color(0xFF7A8495),
                             focusedTextColor = Color(0xFF182338),
                             unfocusedTextColor = Color(0xFF182338),
-                            cursorColor = Color(0xFF0B1F3A)
+                            cursorColor = Color(0xFFE85D32)
                         )
                     )
                     OutlinedTextField(
@@ -566,24 +601,27 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                         label = { Text("Merchant / receiver") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(10.dp),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = Color(0xFF0B1F3A),
-                            unfocusedBorderColor = Color(0xFFD7DCE5),
-                            focusedLabelColor = Color(0xFF0B1F3A),
+                            focusedContainerColor = Color.White,
+                            unfocusedContainerColor = Color.White,
+                            disabledContainerColor = Color.White,
+                            focusedBorderColor = Color(0xFFE85D32),
+                            unfocusedBorderColor = Color(0xFFF0CDB4),
+                            focusedLabelColor = Color(0xFFE85D32),
                             unfocusedLabelColor = Color(0xFF7A8495),
                             focusedTextColor = Color(0xFF182338),
                             unfocusedTextColor = Color(0xFF182338),
-                            cursorColor = Color(0xFF0B1F3A)
+                            cursorColor = Color(0xFFE85D32)
                         )
                     )
                     if (editingId != null && originalSenderForRule.isNotBlank() && originalMerchantForRule.isNotBlank()) {
-                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Color(0xFFF5F7FA)).padding(horizontal = 8.dp, vertical = 4.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Color(0xFFFFF2E8)).padding(horizontal = 8.dp, vertical = 4.dp)) {
                             Checkbox(
                                 checked = rememberMerchantRule,
                                 onCheckedChange = { rememberMerchantRule = it }
                             )
-                            Text("Remember merchant for matching SMS", color = Ink, fontFamily = Poppins, fontSize = 12.sp, lineHeight = 16.sp)
+                            Text("Remember merchant for matching SMS", color = Ink, fontFamily = LuxurySerif, fontSize = 12.sp, lineHeight = 16.sp)
                         }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
@@ -593,14 +631,14 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                             label = {
                                 Text(
                                     "Expense",
-                                    fontFamily = Poppins,
+                                    fontFamily = LuxurySerif,
                                     fontWeight = FontWeight.SemiBold,
                                     color = if (transactionType == "EXPENSE") Color.White else Color(0xFF0B1F3A)
                                 )
                             },
                             shape = RoundedCornerShape(12.dp),
                             colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = Color(0xFF0B1F3A),
+                                selectedContainerColor = Color(0xFFE85D32),
                                 selectedLabelColor = Color.White,
                                 containerColor = Color.White,
                                 labelColor = Color(0xFF0B1F3A)
@@ -608,8 +646,8 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                             border = FilterChipDefaults.filterChipBorder(
                                 enabled = true,
                                 selected = transactionType == "EXPENSE",
-                                borderColor = Color(0xFF0B1F3A),
-                                selectedBorderColor = Color(0xFF0B1F3A)
+                                borderColor = Color(0xFFF0CDB4),
+                                selectedBorderColor = Color(0xFFE85D32)
                             )
                         )
                         FilterChip(
@@ -618,14 +656,14 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                             label = {
                                 Text(
                                     "Income",
-                                    fontFamily = Poppins,
+                                    fontFamily = LuxurySerif,
                                     fontWeight = FontWeight.SemiBold,
                                     color = if (transactionType == "INCOME") Color.White else Color(0xFF0B1F3A)
                                 )
                             },
                             shape = RoundedCornerShape(12.dp),
                             colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = Color(0xFF0B1F3A),
+                                selectedContainerColor = Color(0xFFE85D32),
                                 selectedLabelColor = Color.White,
                                 containerColor = Color.White,
                                 labelColor = Color(0xFF0B1F3A)
@@ -633,8 +671,8 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                             border = FilterChipDefaults.filterChipBorder(
                                 enabled = true,
                                 selected = transactionType == "INCOME",
-                                borderColor = Color(0xFF0B1F3A),
-                                selectedBorderColor = Color(0xFF0B1F3A)
+                                borderColor = Color(0xFFF0CDB4),
+                                selectedBorderColor = Color(0xFFE85D32)
                             )
                         )
                     }
@@ -642,9 +680,9 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                     var categoryInput by remember { mutableStateOf(category) }
                     val categoryFocusRequester = remember { FocusRequester() }
                     val categoryKeyboardController = LocalSoftwareKeyboardController.current
-                    val paleViolet = Color(0xFFF2EEFF)
-                    val selectedViolet = Color(0xFFE5DCFF)
-                    val violetAccent = Color(0xFF7C5CDB)
+                    val paleViolet = Color(0xFFFFF1E6)
+                    val selectedViolet = Color(0xFFFFE5D2)
+                    val violetAccent = Color(0xFFE85D32)
 
                     // The category input itself is searchable; no separate search bar is shown.
                     LaunchedEffect(showEditor, editingId) {
@@ -669,7 +707,7 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                             label = {
                                 Text(
                                     "Category",
-                                    fontFamily = Poppins,
+                                    fontFamily = LuxurySerif,
                                     fontWeight = FontWeight.Medium
                                 )
                             },
@@ -684,11 +722,14 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                                 .onFocusChanged { focusState ->
                                     if (focusState.isFocused) expanded = true
                                 },
-                            shape = RoundedCornerShape(18.dp),
+                            shape = RoundedCornerShape(10.dp),
                             trailingIcon = {
                                 ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
                             },
                             colors = OutlinedTextFieldDefaults.colors(
+                                focusedContainerColor = Color.White,
+                                unfocusedContainerColor = Color.White,
+                                disabledContainerColor = Color.White,
                                 focusedBorderColor = violetAccent,
                                 unfocusedBorderColor = Color(0xFFD8D1EA),
                                 focusedLabelColor = violetAccent,
@@ -698,7 +739,7 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                                 cursorColor = violetAccent
                             ),
                             textStyle = androidx.compose.ui.text.TextStyle(
-                                fontFamily = Poppins,
+                                fontFamily = LuxurySerif,
                                 fontSize = 13.sp,
                                 color = Ink
                             ),
@@ -717,7 +758,7 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                             onDismissRequest = { expanded = false },
                             modifier = Modifier
                                 .exposedDropdownSize(matchTextFieldWidth = true)
-                                .clip(RoundedCornerShape(36.dp))
+                                .clip(RoundedCornerShape(12.dp))
                                 .background(paleViolet)
                                 .heightIn(max = 300.dp)
                                 .padding(5.dp)
@@ -727,7 +768,7 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(horizontal = 4.dp, vertical = 3.dp)
-                                        .clip(RoundedCornerShape(24.dp))
+                                        .clip(RoundedCornerShape(9.dp))
                                         .background(
                                             if (category.equals(option, ignoreCase = true))
                                                 selectedViolet else Color.Transparent
@@ -743,7 +784,7 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                                 ) {
                                     Text(
                                         text = option,
-                                        fontFamily = Poppins,
+                                        fontFamily = LuxurySerif,
                                         fontWeight = if (category.equals(option, ignoreCase = true))
                                             FontWeight.SemiBold else FontWeight.Normal,
                                         fontSize = 12.sp,
@@ -769,8 +810,8 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(horizontal = 4.dp, vertical = 3.dp)
-                                        .clip(RoundedCornerShape(24.dp))
-                                        .background(Color(0xFFEDE5FF))
+                                        .clip(RoundedCornerShape(9.dp))
+                                        .background(Color(0xFFFFE9D8))
                                         .clickable {
                                             category = typedCategory
                                             categoryInput = typedCategory
@@ -789,7 +830,7 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                                     Spacer(modifier = Modifier.width(7.dp))
                                     Text(
                                         text = "Add '$typedCategory'",
-                                        fontFamily = Poppins,
+                                        fontFamily = LuxurySerif,
                                         fontWeight = FontWeight.SemiBold,
                                         fontSize = 12.sp,
                                         color = violetAccent
@@ -799,7 +840,7 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                         }
                     }
                     if (editingId != null) {
-                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Color(0xFFF5F7FA)).padding(horizontal = 8.dp, vertical = 4.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Color(0xFFFFF2E8)).padding(horizontal = 8.dp, vertical = 4.dp)) {
                             Checkbox(
                                 checked = applyCategoryToAll,
                                 onCheckedChange = { applyCategoryToAll = it }
@@ -807,7 +848,7 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                             Text(
                                 "Apply category only to this receiver",
                                 color = Ink,
-                                fontFamily = Poppins,
+                                fontFamily = LuxurySerif,
                                 fontSize = 12.sp,
                                 lineHeight = 16.sp
                             )
@@ -881,10 +922,19 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                     } else {
                         Toast.makeText(activity, "Enter a valid amount and merchant", Toast.LENGTH_SHORT).show()
                     }
-                }) { Text("Save", fontFamily = Poppins, fontWeight = FontWeight.SemiBold, color = Color(0xFF0B1F3A)) }
+                }, shape = RoundedCornerShape(8.dp),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 9.dp)) {
+                    Text("Save", fontFamily = LuxurySerif, fontWeight = FontWeight.SemiBold, color = Color(0xFFE85D32))
+                }
             },
             dismissButton = {
-                TextButton(onClick = { showEditor = false }) { Text("Cancel", fontFamily = Poppins, fontWeight = FontWeight.Medium, color = Color(0xFF667085)) }
+                TextButton(
+                    onClick = { showEditor = false },
+                    shape = RoundedCornerShape(8.dp),
+                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
+                ) {
+                    Text("Cancel", fontFamily = LuxurySerif, fontWeight = FontWeight.Medium, color = Color(0xFF806F63))
+                }
             }
         )
     }
@@ -908,8 +958,15 @@ private fun DashboardPage(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column {
-                    Text("Good day 👋", color = Muted, fontSize = 13.sp)
-                    Text("Your finances", color = Ink, fontSize = 27.sp, fontWeight = FontWeight.Bold)
+                    Text("Good day 👋", color = Muted, fontFamily = LuxurySerif, fontSize = 13.sp)
+                    Text(
+                        "Your finances",
+                        color = Ink,
+                        fontFamily = LuxurySerif,
+                        fontSize = 32.sp,
+                        lineHeight = 38.sp,
+                        fontWeight = FontWeight.Medium
+                    )
                 }
                 IconButton(
                     onClick = onRefreshSms,
@@ -929,8 +986,15 @@ private fun DashboardPage(
         item {
             Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(24.dp)) {
                 Column(Modifier.fillMaxWidth().padding(20.dp)) {
-                    Text("NET CASH FLOW", color = Muted, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                    Text("₹${money(income - total)}", color = Ink, fontSize = 32.sp, fontWeight = FontWeight.Bold)
+                    Text("NET CASH FLOW", color = Muted, fontFamily = LuxurySerif, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.1.sp)
+                    Text(
+                        "₹${money(income - total)}",
+                        color = Ink,
+                        fontFamily = LuxurySerif,
+                        fontSize = 38.sp,
+                        lineHeight = 44.sp,
+                        fontWeight = FontWeight.Medium
+                    )
                     Spacer(Modifier.height(12.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         SummaryMetric("Income", income, Green)
@@ -1002,10 +1066,123 @@ private fun DashboardPage(
 private fun SummaryMetric(label: String, value: Double, color: Color) {
     Column {
         Text(label, color = Muted, fontSize = 12.sp)
-        Text("₹${money(value)}", color = color, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+        Text(
+            "₹${money(value)}",
+            color = color,
+            fontFamily = LuxurySerif,
+            fontWeight = FontWeight.Medium,
+            fontSize = 18.sp
+        )
     }
 }
 
+
+@Composable
+private fun FilteredSpendingDashboard(
+    totalSpent: Double,
+    totalIncome: Double,
+    transactionCount: Int,
+    expenseCount: Int
+) {
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 16.dp, bottom = 3.dp),
+        shape = RoundedCornerShape(20.dp),
+        color = Color(0xFF171A20),
+        shadowElevation = 3.dp
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "TOTAL SPENT",
+                    fontFamily = LuxurySerif,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Medium,
+                    letterSpacing = 1.1.sp,
+                    color = Color(0xFFD5D5D5)
+                )
+                Spacer(Modifier.weight(1f))
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = Color(0xFF2A2D32)
+                ) {
+                    Text(
+                        text = "FILTERED VIEW",
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                        fontFamily = LuxurySerif,
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        letterSpacing = 0.5.sp,
+                        color = Color(0xFFFFB36B)
+                    )
+                }
+            }
+
+            Text(
+                text = "₹${money(totalSpent)}",
+                fontFamily = LuxurySerif,
+                fontSize = 36.sp,
+                lineHeight = 42.sp,
+                fontWeight = FontWeight.Medium,
+                color = Color.White
+            )
+
+            Text(
+                text = "$expenseCount expense${if (expenseCount == 1) "" else "s"} · Based on $transactionCount matching transaction${if (transactionCount == 1) "" else "s"}",
+                fontFamily = LuxurySerif,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Normal,
+                color = Color(0xFFB9BDC5)
+            )
+
+            Divider(color = Color(0xFF3A3D43), thickness = 0.8.dp)
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        "Income",
+                        fontFamily = LuxurySerif,
+                        fontSize = 10.sp,
+                        color = Color(0xFFB9BDC5)
+                    )
+                    Text(
+                        "+₹${money(totalIncome)}",
+                        fontFamily = LuxurySerif,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFF55D6A0)
+                    )
+                }
+                Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        "Transactions",
+                        fontFamily = LuxurySerif,
+                        fontSize = 10.sp,
+                        color = Color(0xFFB9BDC5)
+                    )
+                    Text(
+                        transactionCount.toString(),
+                        fontFamily = LuxurySerif,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White
+                    )
+                }
+            }
+        }
+    }
+}
 
 @Composable
 private fun TransactionsPage(
@@ -1022,6 +1199,8 @@ private fun TransactionsPage(
     var showDeleteAllDialog by remember { mutableStateOf(false) }
     var showBulkDeleteDialog by remember { mutableStateOf(false) }
     var showFilterSheet by remember { mutableStateOf(false) }
+    var showSearch by remember { mutableStateOf(search.isNotEmpty()) }
+    var showMoreMenu by remember { mutableStateOf(false) }
     var quickCategory by remember { mutableStateOf("All") }
     var filterCategory by remember { mutableStateOf("All") }
     var filterType by remember { mutableStateOf("All") }
@@ -1029,43 +1208,34 @@ private fun TransactionsPage(
     var filterToDate by remember { mutableStateOf<Long?>(null) }
     var datePickerTarget by remember { mutableStateOf<String?>(null) }
 
-    val calendar = remember {
-        java.util.Calendar.getInstance().apply {
-            set(java.util.Calendar.DAY_OF_MONTH, 1)
-            set(java.util.Calendar.HOUR_OF_DAY, 0)
-            set(java.util.Calendar.MINUTE, 0)
-            set(java.util.Calendar.SECOND, 0)
-            set(java.util.Calendar.MILLISECOND, 0)
-        }
+    // Use the same category source as the Add/Edit Transaction dropdown.
+    // Also include categories already present on transactions so custom categories
+    // entered through that dropdown remain available as quick filters.
+    val quickFilters = remember(items) {
+        val transactionCategories = items
+            .map { it.category.trim() }
+            .filter { it.isNotEmpty() }
+        (listOf("All") + categories + transactionCategories)
+            .distinctBy { it.lowercase(Locale.getDefault()) }
     }
-    val monthStart = calendar.timeInMillis
-    val monthExpenses = items.filter {
-        it.transactionType == "EXPENSE" && it.transactionDate >= monthStart
-    }.sumOf { it.amount }
-    val monthIncome = items.filter {
-        it.transactionType == "INCOME" && it.transactionDate >= monthStart
-    }.sumOf { it.amount }
 
     val filtered: List<ExpenseEntity> = items
         .filter { txn ->
             val query = search.trim()
             query.isEmpty() ||
                     txn.merchant.contains(query, ignoreCase = true) ||
+                    txn.receiver.contains(query, ignoreCase = true) ||
                     txn.category.contains(query, ignoreCase = true) ||
                     txn.bankName.contains(query, ignoreCase = true) ||
                     txn.transactionType.contains(query, ignoreCase = true) ||
+                    txn.paymentMethod.contains(query, ignoreCase = true) ||
                     money(txn.amount).contains(query, ignoreCase = true)
         }
         .filter { txn ->
-            quickCategory == "All" ||
-                    txn.category.equals(quickCategory, ignoreCase = true)
+            quickCategory == "All" || txn.category.equals(quickCategory, ignoreCase = true)
         }
-        .filter { txn ->
-            filterCategory == "All" || txn.category.equals(filterCategory, ignoreCase = true)
-        }
-        .filter { txn ->
-            filterType == "All" || txn.transactionType.equals(filterType, ignoreCase = true)
-        }
+        .filter { txn -> filterCategory == "All" || txn.category.equals(filterCategory, true) }
+        .filter { txn -> filterType == "All" || txn.transactionType.equals(filterType, true) }
         .filter { txn ->
             val from = filterFromDate
             val to = filterToDate
@@ -1074,228 +1244,203 @@ private fun TransactionsPage(
         }
         .sortedByDescending { it.transactionDate }
 
+    // These totals are calculated from the final filtered list, so the dashboard
+    // automatically updates when search, category, type, or date filters change.
+    val filteredExpenseTotal = filtered
+        .filter { it.transactionType.equals("EXPENSE", ignoreCase = true) }
+        .sumOf { it.amount }
+    val filteredIncomeTotal = filtered
+        .filter { it.transactionType.equals("INCOME", ignoreCase = true) }
+        .sumOf { it.amount }
+    val filteredExpenseCount = filtered.count {
+        it.transactionType.equals("EXPENSE", ignoreCase = true)
+    }
+
     LazyColumn(
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-        contentPadding = PaddingValues(bottom = 90.dp)
+        modifier = Modifier
+            .fillMaxSize()
+            // Warm pale-orange canvas for the Finora-inspired Transactions screen.
+            .background(Navy),
+        verticalArrangement = Arrangement.spacedBy(0.dp),
+        contentPadding = PaddingValues(top = 8.dp, bottom = 96.dp)
     ) {
         item(key = "title_row") {
             Row(
-                Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(
-                    if (selectionMode) "${selectedIds.size} selected" else "Transactions",
-                    color = Ink, fontSize = 26.sp, fontWeight = FontWeight.Bold,
-                    fontFamily = Poppins
-                )
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (selectionMode) {
-                        TextButton(onClick = {
-                            selectionMode = false
-                            selectedIds = emptySet()
-                        }) { Text("Cancel", color = Purple) }
-                    }
-                    TextButton(
-                        onClick = {
-                            val now = System.currentTimeMillis()
-                            val testItem = ExpenseEntity(
-                                amount = 2700.0,
-                                merchant = "Test Salary",
-                                receiver = "Salary credit",
-                                category = "Income",
-                                transactionType = "INCOME",
-                                paymentMethod = "NEFT",
-                                bankName = "TEST BANK",
-                                transactionDate = now,
-                                smsHash = "test_notification_$now",
-                                notes = "Test notification",
-                                manuallyAdded = true
-                            )
-                            showTransactionNotification(context, testItem)
-                        },
-                        colors = ButtonDefaults.textButtonColors(contentColor = Green)
-                    ) {
-                        Icon(Icons.Default.NotificationsActive, contentDescription = null)
-                        Spacer(Modifier.width(3.dp))
-                        Text("Test")
-                    }
-                    TextButton(
-                        onClick = { showDeleteAllDialog = true },
-                        enabled = items.isNotEmpty(),
-                        colors = ButtonDefaults.textButtonColors(contentColor = Coral)
-                    ) {
-                        Icon(Icons.Default.DeleteForever, contentDescription = null)
-                        Spacer(Modifier.width(3.dp))
-                        Text("Delete All")
-                    }
-                }
-            }
-        }
-
-        item(key = "summary_card") {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF1B2D63)),
-                shape = RoundedCornerShape(20.dp)
-            ) {
-                Column(
-                    Modifier.fillMaxWidth().padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
-                ) {
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                            Text(
-                                "Total spent · ${SimpleDateFormat("MMM yyyy", Locale.getDefault()).format(Date())}",
-                                color = Color(0xFFAAB8D8), fontSize = 12.sp,
-                                fontWeight = FontWeight.SemiBold, fontFamily = Poppins
-                            )
-                            Text(
-                                "₹${money(monthExpenses)}", color = Color.White,
-                                fontSize = 30.sp, fontWeight = FontWeight.Bold, fontFamily = Poppins
-                            )
-                        }
-                        Surface(color = Color(0xFF33477D), shape = RoundedCornerShape(14.dp)) {
-                            Icon(
-                                Icons.Default.Notifications, contentDescription = null,
-                                tint = Color.White,
-                                modifier = Modifier.padding(12.dp).size(20.dp)
-                            )
-                        }
-                    }
-                    Row(
-                        Modifier.fillMaxWidth()
-                            .background(Color(0xFF142452), RoundedCornerShape(14.dp))
-                            .padding(vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("₹${money(monthIncome)}", color = Color(0xFF35D980),
-                                fontSize = 16.sp, fontWeight = FontWeight.Bold, fontFamily = Poppins)
-                            Text("Income", color = Color(0xFFAAB8D8), fontSize = 11.sp, fontFamily = Poppins)
-                        }
-                        Box(Modifier.width(1.dp).height(38.dp).background(Color(0xFF34446E)))
-                        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("₹${money(monthIncome - monthExpenses)}", color = Color.White,
-                                fontSize = 16.sp, fontWeight = FontWeight.Bold, fontFamily = Poppins)
-                            Text("Balance", color = Color(0xFFAAB8D8), fontSize = 11.sp, fontFamily = Poppins)
-                        }
-                        Box(Modifier.width(1.dp).height(38.dp).background(Color(0xFF34446E)))
-                        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                            val topSpend = items.filter {
-                                it.transactionType == "EXPENSE" && it.transactionDate >= monthStart
-                            }.groupBy { it.category }.values.maxOfOrNull { group ->
-                                group.sumOf { txn -> txn.amount }
-                            } ?: 0.0
-                            Text("₹${money(topSpend)}", color = Color(0xFFFF6B72),
-                                fontSize = 16.sp, fontWeight = FontWeight.Bold, fontFamily = Poppins)
-                            Text("Top spend", color = Color(0xFFAAB8D8), fontSize = 11.sp, fontFamily = Poppins)
-                        }
-                    }
-                }
-            }
-        }
-
-        item(key = "filter_chips") {
-            Row(
-                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth().padding(bottom = 3.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                (listOf("All") + categories).distinct().forEach { quick ->
-                    FilterChip(
-                        selected = quickCategory == quick,
-                        onClick = { quickCategory = quick },
-                        label = {
-                            Text(quick, fontSize = 12.sp, fontFamily = Poppins,
-                                fontWeight = FontWeight.SemiBold, maxLines = 1)
-                        },
-                        shape = RoundedCornerShape(50),
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = Color(0xFF1B2D63),
-                            selectedLabelColor = Color.White,
-                            containerColor = Color.White,
-                            labelColor = Color(0xFF4E5D7E)
-                        ),
-                        border = FilterChipDefaults.filterChipBorder(
-                            enabled = true, selected = quickCategory == quick,
-                            borderColor = Color(0xFFD2D9E8),
-                            selectedBorderColor = Color(0xFF1B2D63)
-                        )
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                    Text(
+                        text = if (selectionMode) "${selectedIds.size} selected" else "Transactions",
+                        fontFamily = LuxurySerif,
+                        fontSize = 29.sp,
+                        lineHeight = 35.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = Color(0xFF171717)
                     )
+                    if (!selectionMode) {
+                        Text(
+                            "Track your money activity",
+                            fontFamily = LuxurySerif,
+                            fontSize = 12.sp,
+                            lineHeight = 15.sp,
+                            fontWeight = FontWeight.Normal,
+                            color = Color(0xFF777777)
+                        )
+                    }
+                }
+                if (selectionMode) {
+                    TextButton(onClick = {
+                        selectionMode = false
+                        selectedIds = emptySet()
+                    }) { Text("Cancel", fontFamily = LuxurySerif, color = Color(0xFFE94B35)) }
+                } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Surface(
+                            onClick = { showSearch = !showSearch; if (!showSearch) onSearch("") },
+                            shape = RoundedCornerShape(12.dp), color = Color.White
+                        ) {
+                            Icon(
+                                Icons.Default.Search, contentDescription = "Search transactions",
+                                tint = Color(0xFF222222), modifier = Modifier.padding(10.dp).size(19.dp)
+                            )
+                        }
+                        Surface(
+                            onClick = { showFilterSheet = true },
+                            shape = RoundedCornerShape(12.dp), color = Color.White
+                        ) {
+                            Icon(
+                                Icons.Default.FilterList, contentDescription = "Filter transactions",
+                                tint = Color(0xFF222222), modifier = Modifier.padding(10.dp).size(19.dp)
+                            )
+                        }
+                        Box {
+                            Surface(
+                                onClick = { showMoreMenu = true },
+                                shape = RoundedCornerShape(12.dp), color = Color.White
+                            ) {
+                                Icon(
+                                    Icons.Default.MoreVert, contentDescription = "More actions",
+                                    tint = Color(0xFF555555), modifier = Modifier.padding(10.dp).size(19.dp)
+                                )
+                            }
+                            DropdownMenu(
+                                expanded = showMoreMenu,
+                                onDismissRequest = { showMoreMenu = false },
+                                modifier = Modifier
+                                    .background(Color(0xFFFFF8F0), RoundedCornerShape(12.dp))
+                                    .border(1.dp, Color(0xFFF0DCCB), RoundedCornerShape(12.dp))
+                            ) {
+                                DropdownMenuItem(
+                                    text = { Text("Test notification", fontFamily = LuxurySerif, fontSize = 14.sp) },
+                                    leadingIcon = { Icon(Icons.Default.NotificationsActive, contentDescription = null) },
+                                    onClick = {
+                                        showMoreMenu = false
+                                        val now = System.currentTimeMillis()
+                                        val testItem = ExpenseEntity(
+                                            amount = 2700.0, merchant = "Test Salary", receiver = "Salary credit",
+                                            category = "Income", transactionType = "INCOME", paymentMethod = "NEFT",
+                                            bankName = "TEST BANK", transactionDate = now,
+                                            smsHash = "test_notification_$now", notes = "Test notification", manuallyAdded = true
+                                        )
+                                        showTransactionNotification(context, testItem)
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    enabled = items.isNotEmpty(),
+                                    text = { Text("Delete all transactions", fontFamily = LuxurySerif, fontSize = 14.sp, color = Color(0xFFD94848)) },
+                                    leadingIcon = { Icon(Icons.Default.DeleteOutline, contentDescription = null, tint = Color(0xFFD94848)) },
+                                    onClick = { showMoreMenu = false; showDeleteAllDialog = true }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("Select transactions", fontFamily = LuxurySerif, fontSize = 14.sp) },
+                                    leadingIcon = { Icon(Icons.Default.CheckCircleOutline, contentDescription = null) },
+                                    onClick = { showMoreMenu = false; selectionMode = true }
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
 
-        item(key = "search_row") {
+        if (!selectionMode) {
+            item(key = "filtered_spending_dashboard") {
+                FilteredSpendingDashboard(
+                    totalSpent = filteredExpenseTotal,
+                    totalIncome = filteredIncomeTotal,
+                    transactionCount = filtered.size,
+                    expenseCount = filteredExpenseCount
+                )
+            }
+        }
+
+        item(key = "quick_filters") {
             Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 13.dp)
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(7.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                quickFilters.forEach { filter ->
+                    val selected = quickCategory == filter
+                    Surface(
+                        onClick = { quickCategory = filter },
+                        shape = RoundedCornerShape(10.dp),
+                        color = if (selected) Color(0xFFE94B35) else Color.White
+                    ) {
+                        Text(
+                            filter,
+                            modifier = Modifier.padding(horizontal = 15.dp, vertical = 9.dp),
+                            fontFamily = LuxurySerif,
+                            fontSize = 12.sp,
+                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                            color = if (selected) Color.White else Color(0xFF353535),
+                            maxLines = 1
+                        )
+                    }
+                }
+            }
+        }
+
+        if (showSearch || search.isNotEmpty()) {
+            item(key = "search_row") {
                 Row(
-                    modifier = Modifier.weight(1f).height(42.dp)
-                        .background(Color.White, RoundedCornerShape(12.dp))
-                        .border(BorderStroke(1.dp, Color(0xFFD9DCE7)), RoundedCornerShape(12.dp))
-                        .padding(horizontal = 10.dp),
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
+                        .height(43.dp).clip(RoundedCornerShape(12.dp))
+                        .background(Color.White).padding(horizontal = 12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Default.Search, contentDescription = null,
-                        tint = Muted, modifier = Modifier.size(17.dp))
-                    Spacer(Modifier.width(7.dp))
+                    Icon(Icons.Default.Search, contentDescription = null, tint = Color(0xFF777777), modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
                     Box(Modifier.weight(1f)) {
-                        if (search.isEmpty()) Text("Search....", color = Muted, fontSize = 12.sp,
-                            fontWeight = FontWeight.Normal, fontFamily = Poppins)
+                        if (search.isEmpty()) Text("Search transactions", color = Color(0xFF929292), fontFamily = LuxurySerif, fontSize = 13.sp)
                         BasicTextField(
                             value = search, onValueChange = onSearch, singleLine = true,
                             textStyle = androidx.compose.ui.text.TextStyle(
-                                color = Ink, fontFamily = Poppins,
-                                fontSize = 12.sp, fontWeight = FontWeight.Medium
-                            ),
-                            modifier = Modifier.fillMaxWidth()
+                                color = Color(0xFF202020), fontFamily = LuxurySerif, fontSize = 13.sp, fontWeight = FontWeight.Normal
+                            ), modifier = Modifier.fillMaxWidth()
                         )
                     }
                     if (search.isNotEmpty()) {
-                        IconButton(onClick = { onSearch("") }, modifier = Modifier.size(26.dp)) {
-                            Icon(Icons.Default.Close, contentDescription = null,
-                                tint = Muted, modifier = Modifier.size(15.dp))
+                        IconButton(onClick = { onSearch("") }, modifier = Modifier.size(25.dp)) {
+                            Icon(Icons.Default.Close, contentDescription = "Clear search", tint = Color(0xFF777777), modifier = Modifier.size(15.dp))
                         }
                     }
-                }
-                Box(
-                    modifier = Modifier.size(42.dp)
-                        .background(Color.White, RoundedCornerShape(12.dp))
-                        .border(BorderStroke(1.dp, Color(0xFFD9DCE7)), RoundedCornerShape(12.dp))
-                        .clickable { showFilterSheet = true },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(Icons.Default.FilterList, contentDescription = "Filter transactions",
-                        tint = Purple, modifier = Modifier.size(21.dp))
                 }
             }
         }
 
         if (selectionMode) {
             item(key = "bulk_row") {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween) {
                     TextButton(onClick = {
-                        selectedIds = if (selectedIds.size == filtered.size)
-                            emptySet() else filtered.map { txn -> txn.id }.toSet()
-                    }) {
-                        Text(if (selectedIds.size == filtered.size) "Deselect all" else "Select all")
-                    }
-                    TextButton(
-                        enabled = selectedIds.isNotEmpty(),
-                        onClick = { showBulkDeleteDialog = true },
-                        colors = ButtonDefaults.textButtonColors(contentColor = Coral)
-                    ) {
-                        Icon(Icons.Default.Delete, contentDescription = null)
-                        Text("Delete selected")
+                        selectedIds = if (selectedIds.size == filtered.size) emptySet() else filtered.map { it.id }.toSet()
+                    }) { Text(if (selectedIds.size == filtered.size) "Deselect all" else "Select all", fontFamily = LuxurySerif) }
+                    TextButton(enabled = selectedIds.isNotEmpty(), onClick = { showBulkDeleteDialog = true }) {
+                        Icon(Icons.Default.Delete, contentDescription = null, tint = Color(0xFFD94848))
+                        Text("Delete selected", fontFamily = LuxurySerif, color = Color(0xFFD94848))
                     }
                 }
             }
@@ -1303,73 +1448,94 @@ private fun TransactionsPage(
 
         if (filtered.isEmpty()) {
             item(key = "empty_state") {
-                Box(Modifier.fillMaxWidth().padding(vertical = 36.dp),
-                    contentAlignment = Alignment.Center) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(Icons.AutoMirrored.Filled.ReceiptLong, contentDescription = null,
-                            tint = Muted, modifier = Modifier.size(42.dp))
-                        Text("No transactions found", color = Muted, fontFamily = Poppins)
-                        Text("Try changing your search or filters", color = Muted, fontSize = 12.sp)
-                    }
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 55.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(7.dp)
+                ) {
+                    Icon(Icons.AutoMirrored.Filled.ReceiptLong, contentDescription = null, tint = Color(0xFFB0ADA5), modifier = Modifier.size(38.dp))
+                    Text("No transactions found", color = Color(0xFF333333), fontFamily = LuxurySerif, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                    Text("Try changing your search or filters", color = Color(0xFF888888), fontFamily = LuxurySerif, fontSize = 12.sp)
                 }
             }
         } else {
             val grouped = filtered.groupBy { txn ->
-                SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(Date(txn.transactionDate))
+                SimpleDateFormat("yyyyMMdd", Locale.getDefault()).format(Date(txn.transactionDate))
             }
-            grouped.forEach { (dateLabel, dayItems) ->
-                item(key = "header_$dateLabel") {
-                    Text(
-                        dateLabel.uppercase(Locale.getDefault()),
-                        color = Color(0xFF8995AE), fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(top = 5.dp, start = 4.dp),
-                        fontFamily = Poppins
-                    )
+            grouped.forEach { (_, dayItems) ->
+                val dayStart = java.util.Calendar.getInstance().apply {
+                    timeInMillis = dayItems.first().transactionDate
+                    set(java.util.Calendar.HOUR_OF_DAY, 0); set(java.util.Calendar.MINUTE, 0)
+                    set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0)
                 }
-                dayItems.forEach { txn ->
+                val today = java.util.Calendar.getInstance().apply {
+                    set(java.util.Calendar.HOUR_OF_DAY, 0); set(java.util.Calendar.MINUTE, 0)
+                    set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0)
+                }
+                val yesterday = (today.clone() as java.util.Calendar).apply { add(java.util.Calendar.DAY_OF_YEAR, -1) }
+                val dateTitle = when (dayStart.timeInMillis) {
+                    today.timeInMillis -> "Today"
+                    yesterday.timeInMillis -> "Yesterday"
+                    else -> SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(Date(dayItems.first().transactionDate))
+                }
+                val dayNet = dayItems.sumOf { if (it.transactionType == "INCOME") it.amount else -it.amount }
+                item(key = "header_$dateTitle") {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(top = 11.dp, bottom = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(dateTitle, fontFamily = LuxurySerif, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF242424))
+                        Spacer(Modifier.weight(1f))
+                        Text(
+                            (if (dayNet >= 0) "+ " else "− ") + "₹${money(kotlin.math.abs(dayNet))}",
+                            fontFamily = LuxurySerif, fontSize = 12.sp, fontWeight = FontWeight.Medium,
+                            color = if (dayNet > 0) Color(0xFF14845A) else Color(0xFF777777)
+                        )
+                    }
+                }
+                dayItems.forEachIndexed { index, txn ->
                     item(key = "transaction_${txn.id}") {
+                        // Each transaction is its own white card, separated from the warm screen background.
                         Card(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp),
+                            shape = RoundedCornerShape(14.dp),
                             colors = CardDefaults.cardColors(containerColor = Color.White),
-                            shape = RoundedCornerShape(16.dp),
-                            border = BorderStroke(1.dp, Color(0xFFE0E6F0)),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+                            border = BorderStroke(1.dp, Color(0xFFF1EAE3)),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                         ) {
-                            if (selectionMode) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                if (selectionMode) {
                                     Checkbox(
                                         checked = txn.id in selectedIds,
                                         onCheckedChange = { checked ->
-                                            selectedIds = if (checked) selectedIds + txn.id
-                                            else selectedIds - txn.id
+                                            selectedIds = if (checked) selectedIds + txn.id else selectedIds - txn.id
                                         }
                                     )
-                                    Box(Modifier.weight(1f)) {
-                                        TransactionRow(
-                                            txn,
-                                            inGroupedCard = true,
-                                            onClick = {
-                                                selectedIds = if (txn.id in selectedIds)
-                                                    selectedIds - txn.id else selectedIds + txn.id
-                                            },
-                                            onLongClick = {}
-                                        )
-                                    }
                                 }
-                            } else {
-                                TransactionRow(
-                                    txn,
-                                    inGroupedCard = true,
-                                    onClick = { onEdit(txn) },
-                                    onLongClick = {
-                                        selectionMode = true
-                                        selectedIds = selectedIds + txn.id
-                                    }
-                                )
+                                Box(Modifier.weight(1f)) {
+                                    TransactionRow(
+                                        txn,
+                                        inGroupedCard = true,
+                                        onClick = {
+                                            if (selectionMode) {
+                                                selectedIds = if (txn.id in selectedIds) selectedIds - txn.id else selectedIds + txn.id
+                                            } else onEdit(txn)
+                                        },
+                                        onLongClick = {
+                                            if (!selectionMode) {
+                                                selectionMode = true
+                                                selectedIds = selectedIds + txn.id
+                                            }
+                                        }
+                                    )
+                                }
                             }
                         }
                     }
@@ -1381,6 +1547,8 @@ private fun TransactionsPage(
     if (showDeleteAllDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteAllDialog = false },
+            shape = RoundedCornerShape(16.dp),
+            containerColor = Color(0xFFFFF8F0),
             title = { Text("Delete all transactions?") },
             text = { Text("This action cannot be undone.") },
             confirmButton = {
@@ -1400,6 +1568,8 @@ private fun TransactionsPage(
     if (showBulkDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showBulkDeleteDialog = false },
+            shape = RoundedCornerShape(16.dp),
+            containerColor = Color(0xFFFFF8F0),
             title = { Text("Delete selected transactions?") },
             text = { Text("Delete ${selectedIds.size} selected transaction(s)?") },
             confirmButton = {
@@ -1426,8 +1596,8 @@ private fun TransactionsPage(
                 modifier = Modifier
                     .fillMaxWidth(0.94f)
                     .height(filterPopupHeight)
-                    .clip(RoundedCornerShape(28.dp))
-                    .background(Color(0xFFF7F3FC))
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(Color(0xFFFFF8F0))
                     .padding(top = 16.dp)
             ) {
                 var categoryMenuExpanded by remember { mutableStateOf(false) }
@@ -1452,16 +1622,16 @@ private fun TransactionsPage(
                     ) {
                         Text(
                             text = "Filter transactions",
-                            fontFamily = Poppins,
-                            fontSize = 20.sp,
+                            fontFamily = LuxurySerif,
+                            fontSize = 21.sp,
                             fontWeight = FontWeight.Bold,
                             color = Ink
                         )
 
                         Text(
                             text = "Transaction type",
-                            fontFamily = Poppins,
-                            fontSize = 13.sp,
+                            fontFamily = LuxurySerif,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = Ink
                         )
@@ -1478,13 +1648,14 @@ private fun TransactionsPage(
                                     label = {
                                         Text(
                                             text = if (type == "All") "All" else type.lowercase().replaceFirstChar { ch -> ch.uppercase() },
-                                            fontFamily = Poppins,
-                                            fontSize = 12.sp,
+                                            fontFamily = LuxurySerif,
+                                            fontSize = 13.sp,
                                             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
                                         )
                                     },
+                                    shape = RoundedCornerShape(8.dp),
                                     colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = Color(0xFF25205A),
+                                        selectedContainerColor = Color(0xFFE85D32),
                                         selectedLabelColor = Color.White,
                                         containerColor = Color.White,
                                         labelColor = Ink
@@ -1492,8 +1663,8 @@ private fun TransactionsPage(
                                     border = FilterChipDefaults.filterChipBorder(
                                         enabled = true,
                                         selected = selected,
-                                        borderColor = Color(0xFFD8CFF0),
-                                        selectedBorderColor = Color(0xFF25205A)
+                                        borderColor = Color(0xFFF0CDB4),
+                                        selectedBorderColor = Color(0xFFE85D32)
                                     )
                                 )
                             }
@@ -1501,8 +1672,8 @@ private fun TransactionsPage(
 
                         Text(
                             text = "Date range",
-                            fontFamily = Poppins,
-                            fontSize = 13.sp,
+                            fontFamily = LuxurySerif,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = Ink
                         )
@@ -1519,17 +1690,17 @@ private fun TransactionsPage(
                                     // Date label stays outside the input field for a cleaner form layout.
                                     Text(
                                         text = label,
-                                        fontFamily = Poppins,
-                                        fontSize = 12.sp,
+                                        fontFamily = LuxurySerif,
+                                        fontSize = 13.sp,
                                         fontWeight = FontWeight.Medium,
                                         color = Ink
                                     )
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clip(RoundedCornerShape(24.dp))
+                                            .clip(RoundedCornerShape(10.dp))
                                             .background(Color.White)
-                                            .border(1.dp, Color(0xFFD8CFF0), RoundedCornerShape(24.dp))
+                                            .border(1.dp, Color(0xFFF0CDB4), RoundedCornerShape(10.dp))
                                             .clickable {
                                                 datePickerTarget = if (label == "From date") "from" else "to"
                                             }
@@ -1538,15 +1709,15 @@ private fun TransactionsPage(
                                     ) {
                                         Text(
                                             selectedDate?.let { formatFilterDate(it) } ?: "Select date",
-                                            fontFamily = Poppins,
-                                            fontSize = 12.sp,
+                                            fontFamily = LuxurySerif,
+                                            fontSize = 13.sp,
                                             color = Ink,
                                             modifier = Modifier.weight(1f)
                                         )
                                         Icon(
                                             Icons.Default.CalendarMonth,
                                             contentDescription = "Choose $label",
-                                            tint = Color(0xFF6D4AFF),
+                                            tint = Color(0xFFE85D32),
                                             modifier = Modifier.size(18.dp)
                                         )
                                     }
@@ -1556,8 +1727,8 @@ private fun TransactionsPage(
 
                         Text(
                             text = "Category",
-                            fontFamily = Poppins,
-                            fontSize = 13.sp,
+                            fontFamily = LuxurySerif,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = Ink
                         )
@@ -1584,18 +1755,19 @@ private fun TransactionsPage(
                                 trailingIcon = {
                                     ExposedDropdownMenuDefaults.TrailingIcon(expanded = categoryMenuExpanded)
                                 },
-                                shape = RoundedCornerShape(26.dp),
+                                shape = RoundedCornerShape(10.dp),
                                 colors = OutlinedTextFieldDefaults.colors(
-                                    focusedBorderColor = Color(0xFF8E78D8),
-                                    unfocusedBorderColor = Color(0xFFD8CFF0),
                                     focusedContainerColor = Color.White,
                                     unfocusedContainerColor = Color.White,
+                                    disabledContainerColor = Color.White,
+                                    focusedBorderColor = Color(0xFFE85D32),
+                                    unfocusedBorderColor = Color(0xFFF0CDB4),
                                     focusedTextColor = Ink,
                                     unfocusedTextColor = Ink
                                 ),
                                 textStyle = androidx.compose.ui.text.TextStyle(
-                                    fontFamily = Poppins,
-                                    fontSize = 13.sp
+                                    fontFamily = LuxurySerif,
+                                    fontSize = 14.sp
                                 )
                             )
 
@@ -1604,8 +1776,8 @@ private fun TransactionsPage(
                                 onDismissRequest = { categoryMenuExpanded = false },
                                 modifier = Modifier
                                     .heightIn(max = 280.dp)
-                                    .clip(RoundedCornerShape(30.dp))
-                                    .background(Color(0xFFF1EBFF))
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(Color(0xFFFFF1E6))
                                     .padding(6.dp)
                             ) {
                                 val matchingCategories = (listOf("All") + categories).distinct().filter {
@@ -1616,16 +1788,16 @@ private fun TransactionsPage(
                                     DropdownMenuItem(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clip(RoundedCornerShape(22.dp))
+                                            .clip(RoundedCornerShape(8.dp))
                                             .background(
-                                                if (selected) Color(0xFFE2D8FF)
+                                                if (selected) Color(0xFFFFE2CC)
                                                 else Color.Transparent
                                             ),
                                         text = {
                                             Text(
                                                 text = cat,
-                                                fontFamily = Poppins,
-                                                fontSize = 13.sp,
+                                                fontFamily = LuxurySerif,
+                                                fontSize = 14.sp,
                                                 fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                                                 color = Ink
                                             )
@@ -1636,7 +1808,7 @@ private fun TransactionsPage(
                                             categoryMenuExpanded = false
                                         },
                                         trailingIcon = if (selected) {
-                                            { Icon(Icons.Default.Check, contentDescription = null, tint = Color(0xFF6D4AFF)) }
+                                            { Icon(Icons.Default.Check, contentDescription = null, tint = Color(0xFFE85D32)) }
                                         } else null,
                                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 5.dp)
                                     )
@@ -1654,23 +1826,28 @@ private fun TransactionsPage(
                         horizontalArrangement = Arrangement.End,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        TextButton(onClick = {
-                            filterCategory = "All"
-                            filterType = "All"
-                            filterFromDate = null
-                            filterToDate = null
-                            quickCategory = "All"
-                            showFilterSheet = false
-                        }) {
-                            Text("Reset", fontFamily = Poppins, color = Color(0xFF6D4AFF))
+                        TextButton(
+                            onClick = {
+                                filterCategory = "All"
+                                filterType = "All"
+                                filterFromDate = null
+                                filterToDate = null
+                                quickCategory = "All"
+                                showFilterSheet = false
+                            },
+                            shape = RoundedCornerShape(8.dp),
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 9.dp)
+                        ) {
+                            Text("Reset", fontFamily = LuxurySerif, color = Color(0xFFE85D32), fontWeight = FontWeight.SemiBold)
                         }
                         Spacer(Modifier.width(8.dp))
                         Button(
                             onClick = { showFilterSheet = false },
-                            shape = RoundedCornerShape(16.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF25205A))
+                            shape = RoundedCornerShape(9.dp),
+                            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE85D32))
                         ) {
-                            Text("Apply", fontFamily = Poppins, color = Color.White, fontWeight = FontWeight.SemiBold)
+                            Text("Apply", fontFamily = LuxurySerif, color = Color.White, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -1729,20 +1906,27 @@ private fun TransactionsPage(
                             }
                         }
                     } ?: run { datePickerTarget = null }
-                }) { Text("OK", fontFamily = Poppins, color = Color(0xFF6D4AFF)) }
+                }, shape = RoundedCornerShape(8.dp), contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)) {
+                    Text("OK", fontFamily = LuxurySerif, color = Color(0xFFE85D32), fontWeight = FontWeight.SemiBold)
+                }
             },
             dismissButton = {
-                TextButton(onClick = { datePickerTarget = null }) {
-                    Text("Cancel", fontFamily = Poppins, color = Muted)
+                TextButton(
+                    onClick = { datePickerTarget = null },
+                    shape = RoundedCornerShape(8.dp),
+                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
+                ) {
+                    Text("Cancel", fontFamily = LuxurySerif, color = Muted)
                 }
             },
         ) {
             DatePicker(
                 state = datePickerState,
                 colors = DatePickerDefaults.colors(
-                    selectedDayContainerColor = Color(0xFF25205A),
+                    containerColor = Color(0xFFFFF8F0),
+                    selectedDayContainerColor = Color(0xFFE85D32),
                     selectedDayContentColor = Color.White,
-                    todayDateBorderColor = Color(0xFF6D4AFF)
+                    todayDateBorderColor = Color(0xFFE85D32)
                 )
             )
         }
@@ -1763,66 +1947,74 @@ private fun TransactionRow(
     onLongClick: () -> Unit = {}
 ) {
     val isIncome = item.transactionType == "INCOME"
+    val categoryLower = item.category.lowercase(Locale.getDefault())
     val accent = when {
-        isIncome -> Green
-        item.category.contains("Food", ignoreCase = true) -> Color(0xFFE99A36)
-        item.category.contains("Transport", ignoreCase = true) -> Color(0xFF4388E8)
-        item.category.contains("Shopping", ignoreCase = true) -> Color(0xFF9B68E8)
-        item.category.contains("Bill", ignoreCase = true) -> Color(0xFF27A6A0)
-        item.category.contains("Health", ignoreCase = true) -> Color(0xFFE36A86)
-        else -> Purple
+        isIncome -> Color(0xFF258A55)
+        "food" in categoryLower || "dining" in categoryLower -> Color(0xFFE66A3C)
+        "transport" in categoryLower || "travel" in categoryLower -> Color(0xFF3979C8)
+        "shopping" in categoryLower -> Color(0xFF8063C9)
+        "bill" in categoryLower || "utility" in categoryLower -> Color(0xFF398AAB)
+        "health" in categoryLower -> Color(0xFFD65C72)
+        else -> Color(0xFF6D78A0)
+    }
+    val icon = when {
+        isIncome -> Icons.Default.AccountBalanceWallet
+        "food" in categoryLower || "dining" in categoryLower -> Icons.Default.Restaurant
+        "transport" in categoryLower || "travel" in categoryLower -> Icons.Default.DirectionsCar
+        "shopping" in categoryLower -> Icons.Default.ShoppingBag
+        "bill" in categoryLower || "utility" in categoryLower -> Icons.Default.ReceiptLong
+        "health" in categoryLower -> Icons.Default.MedicalServices
+        else -> Icons.AutoMirrored.Filled.ReceiptLong
+    }
+    val timeLabel = SimpleDateFormat("hh:mm a", Locale.getDefault()).format(Date(item.transactionDate))
+    val merchant = item.receiver.ifBlank { item.merchant.ifBlank { item.bankName.ifBlank { "Transaction" } } }
+    val detail = buildString {
+        append(timeLabel)
+        if (item.category.isNotBlank()) append("  ·  ").append(item.category)
     }
 
-    val rowContent: @Composable () -> Unit = {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 11.dp),
-            verticalAlignment = Alignment.CenterVertically
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+            .padding(vertical = 11.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Surface(
+            modifier = Modifier.size(40.dp),
+            shape = RoundedCornerShape(50),
+            color = accent.copy(alpha = 0.12f)
         ) {
-            Surface(color = accent.copy(alpha = 0.10f), shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.size(42.dp)) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = when {
-                            isIncome -> Icons.Default.SouthWest
-                            item.category.contains("Food", ignoreCase = true) -> Icons.Default.Restaurant
-                            item.category.contains("Transport", ignoreCase = true) -> Icons.Default.DirectionsCar
-                            item.category.contains("Shopping", ignoreCase = true) -> Icons.Default.ShoppingBag
-                            item.category.contains("Bill", ignoreCase = true) -> Icons.Default.Receipt
-                            item.category.contains("Health", ignoreCase = true) -> Icons.Default.MedicalServices
-                            else -> Icons.Default.ReceiptLong
-                        },
-                        contentDescription = null, tint = accent, modifier = Modifier.size(20.dp)
-                    )
-                }
+            Box(contentAlignment = Alignment.Center) {
+                Icon(icon, contentDescription = item.category, tint = accent, modifier = Modifier.size(20.dp))
             }
-            Column(Modifier.weight(1f).padding(start = 10.dp, end = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(item.receiver.ifBlank { item.merchant }, color = Ink, fontFamily = Poppins,
-                    fontWeight = FontWeight.SemiBold, fontSize = 13.sp, maxLines = 1,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-            }
-            Text((if (isIncome) "+" else "−") + "₹${money(item.amount)}",
-                color = if (isIncome) Green else Coral, fontFamily = Poppins,
-                fontWeight = FontWeight.SemiBold, fontSize = 13.sp, maxLines = 1,
-                modifier = Modifier.padding(start = 2.dp))
         }
-    }
-
-    if (inGroupedCard) {
-        Box(Modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onLongClick)) {
-            rowContent()
+        Column(
+            modifier = Modifier.weight(1f).padding(start = 12.dp, end = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(
+                merchant,
+                fontFamily = LuxurySerif, fontSize = 13.sp, lineHeight = 18.sp,
+                fontWeight = FontWeight.SemiBold, color = Color(0xFF171717),
+                maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+            )
+            Text(
+                detail,
+                fontFamily = LuxurySerif, fontSize = 10.sp, lineHeight = 14.sp,
+                fontWeight = FontWeight.Normal, color = Color(0xFF858585),
+                maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+            )
         }
-    } else {
-        Card(
-            modifier = Modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onLongClick),
-            colors = CardDefaults.cardColors(containerColor = Panel),
-            shape = RoundedCornerShape(18.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFECEEF5))
-        ) { rowContent() }
+        Text(
+            text = (if (isIncome) "+ " else "− ") + "₹${money(item.amount)}",
+            fontFamily = LuxurySerif, fontSize = 13.sp, lineHeight = 18.sp,
+            fontWeight = FontWeight.Medium,
+            color = if (isIncome) Color(0xFF168153) else Color(0xFF222222),
+            maxLines = 1
+        )
     }
 }
-
 @Composable
 private fun AnalyticsPage(items: List<ExpenseEntity>, income: Double, total: Double) {
     val groups = items.filter { it.transactionType == "EXPENSE" }
@@ -1926,7 +2118,7 @@ private fun TrendBars(items: List<ExpenseEntity>) {
                         Text(
                             text = money(value),
                             color = Muted,
-                            fontFamily = Poppins,
+                            fontFamily = LuxurySerif,
                             fontWeight = FontWeight.Normal,
                             fontSize = 8.sp,
                             maxLines = 1,
@@ -1951,7 +2143,7 @@ private fun TrendBars(items: List<ExpenseEntity>) {
                         Text(
                             text = day,
                             color = Muted,
-                            fontFamily = Poppins,
+                            fontFamily = LuxurySerif,
                             fontWeight = FontWeight.Normal,
                             fontSize = 8.sp,
                             maxLines = 1,
@@ -1985,7 +2177,20 @@ private fun BudgetsPage(
                     onValueChange = onAmount,
                     label = { Text("Budget amount ₹") },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(10.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White,
+                        disabledContainerColor = Color.White,
+                        focusedBorderColor = Color(0xFFE85D32),
+                        unfocusedBorderColor = Color(0xFFF0CDB4),
+                        focusedLabelColor = Color(0xFFE85D32),
+                        unfocusedLabelColor = Muted,
+                        focusedTextColor = Ink,
+                        unfocusedTextColor = Ink,
+                        cursorColor = Color(0xFFE85D32)
+                    )
                 )
                 var expanded by remember { mutableStateOf(false) }
                 ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
@@ -1994,7 +2199,20 @@ private fun BudgetsPage(
                         onValueChange = {},
                         readOnly = true,
                         label = { Text("Category") },
-                        modifier = Modifier.menuAnchor(type = MenuAnchorType.PrimaryNotEditable, enabled = true).fillMaxWidth()
+                        modifier = Modifier.menuAnchor(type = MenuAnchorType.PrimaryNotEditable, enabled = true).fillMaxWidth(),
+                        shape = RoundedCornerShape(10.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedContainerColor = Color.White,
+                            unfocusedContainerColor = Color.White,
+                            disabledContainerColor = Color.White,
+                            focusedBorderColor = Color(0xFFE85D32),
+                            unfocusedBorderColor = Color(0xFFF0CDB4),
+                            focusedLabelColor = Color(0xFFE85D32),
+                            unfocusedLabelColor = Muted,
+                            focusedTextColor = Ink,
+                            unfocusedTextColor = Ink,
+                            cursorColor = Color(0xFFE85D32)
+                        )
                     )
                     ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                         (listOf("Overall") + categories).forEach { option ->
@@ -2102,13 +2320,44 @@ private fun RecurringPage(
         Text("Recurring payments", color = Ink, fontSize = 26.sp, fontWeight = FontWeight.Bold)
         Card(colors = CardDefaults.cardColors(containerColor = Panel)) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(value = name, onValueChange = onName, label = { Text("Subscription / payment") }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = onName,
+                    label = { Text("Subscription / payment") },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(10.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White,
+                        disabledContainerColor = Color.White,
+                        focusedBorderColor = Color(0xFFE85D32),
+                        unfocusedBorderColor = Color(0xFFF0CDB4),
+                        focusedLabelColor = Color(0xFFE85D32),
+                        unfocusedLabelColor = Muted,
+                        focusedTextColor = Ink,
+                        unfocusedTextColor = Ink,
+                        cursorColor = Color(0xFFE85D32)
+                    )
+                )
                 OutlinedTextField(
                     value = amount,
                     onValueChange = onAmount,
                     label = { Text("Amount ₹") },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(10.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White,
+                        disabledContainerColor = Color.White,
+                        focusedBorderColor = Color(0xFFE85D32),
+                        unfocusedBorderColor = Color(0xFFF0CDB4),
+                        focusedLabelColor = Color(0xFFE85D32),
+                        unfocusedLabelColor = Muted,
+                        focusedTextColor = Ink,
+                        unfocusedTextColor = Ink,
+                        cursorColor = Color(0xFFE85D32)
+                    )
                 )
                 Button(onClick = onSave, modifier = Modifier.fillMaxWidth()) { Text("Add recurring payment") }
             }
@@ -2497,7 +2746,14 @@ private fun exportCsv(activity: ComponentActivity, items: List<ExpenseEntity>) {
 
 @Composable
 private fun SectionTitle(text: String) {
-    Text(text, color = Ink, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+    Text(
+        text = text,
+        color = Ink,
+        fontFamily = LuxurySerif,
+        fontWeight = FontWeight.Medium,
+        fontSize = 22.sp,
+        lineHeight = 28.sp
+    )
 }
 
 private fun money(value: Double): String = String.format(Locale.US, "%,.2f", value)

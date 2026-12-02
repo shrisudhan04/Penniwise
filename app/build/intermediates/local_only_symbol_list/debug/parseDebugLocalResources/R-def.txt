@@ -3,6 +3,9 @@ local
 drawable notification_inner_card
 drawable notification_navy_card
 drawable notification_symbol_bg
+font cormorant_medium
+font cormorant_regular
+font cormorant_semibold
 font poppins_black
 font poppins_blackitalic
 font poppins_bold

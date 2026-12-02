@@ -57,10 +57,10 @@ com.smartexpensetracker.app-activity-1.10.0-55 C:\Users\ShriSudhanBoobathi\.grad
 com.smartexpensetracker.app-lifecycle-viewmodel-compose-release-56 C:\Users\ShriSudhanBoobathi\.gradle\caches\9.3.0\transforms\f3c70103c6ea7e496bd53f70fd4f97e1\workspace\transformed\lifecycle-viewmodel-compose-release\res
 com.smartexpensetracker.app-core-ktx-1.15.0-57 C:\Users\ShriSudhanBoobathi\.gradle\caches\9.3.0\transforms\f58ffa969d15b40143916b28fc129d51\workspace\transformed\core-ktx-1.15.0\res
 com.smartexpensetracker.app-runtime-saveable-release-58 C:\Users\ShriSudhanBoobathi\.gradle\caches\9.3.0\transforms\fdb8d3d5bbb8aa3cc66ce5bb9b854400\workspace\transformed\runtime-saveable-release\res
-com.smartexpensetracker.app-pngs-59 C:\Users\ShriSudhanBoobathi\Downloads\SmartExpenseTracker_Project_Download\SmartExpenseTracker_Full\app\build\generated\res\pngs\debug
-com.smartexpensetracker.app-resValues-60 C:\Users\ShriSudhanBoobathi\Downloads\SmartExpenseTracker_Project_Download\SmartExpenseTracker_Full\app\build\generated\res\resValues\debug
-com.smartexpensetracker.app-packageDebugResources-61 C:\Users\ShriSudhanBoobathi\Downloads\SmartExpenseTracker_Project_Download\SmartExpenseTracker_Full\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
-com.smartexpensetracker.app-packageDebugResources-62 C:\Users\ShriSudhanBoobathi\Downloads\SmartExpenseTracker_Project_Download\SmartExpenseTracker_Full\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
-com.smartexpensetracker.app-debug-63 C:\Users\ShriSudhanBoobathi\Downloads\SmartExpenseTracker_Project_Download\SmartExpenseTracker_Full\app\build\intermediates\merged_res\debug\mergeDebugResources
-com.smartexpensetracker.app-debug-64 C:\Users\ShriSudhanBoobathi\Downloads\SmartExpenseTracker_Project_Download\SmartExpenseTracker_Full\app\src\debug\res
-com.smartexpensetracker.app-main-65 C:\Users\ShriSudhanBoobathi\Downloads\SmartExpenseTracker_Project_Download\SmartExpenseTracker_Full\app\src\main\res
+com.smartexpensetracker.app-pngs-59 C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\build\generated\res\pngs\debug
+com.smartexpensetracker.app-resValues-60 C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\build\generated\res\resValues\debug
+com.smartexpensetracker.app-packageDebugResources-61 C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.smartexpensetracker.app-packageDebugResources-62 C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.smartexpensetracker.app-debug-63 C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.smartexpensetracker.app-debug-64 C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\debug\res
+com.smartexpensetracker.app-main-65 C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\res
