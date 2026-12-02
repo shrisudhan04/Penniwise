@@ -1,5 +1,6 @@
 R_DEF: Internal format may change without notice
 local
+color ic_launcher_background
 drawable notification_inner_card
 drawable notification_navy_card
 drawable notification_symbol_bg
@@ -33,3 +34,7 @@ id notification_title
 id notification_transaction_name
 layout notification_transaction
 layout notification_transaction_expanded
+mipmap ic_launcher
+mipmap ic_launcher_foreground
+mipmap ic_launcher_round
+string app_name

@@ -1,3 +1,4 @@
+
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 
 package com.smartexpensetracker
@@ -950,6 +951,30 @@ private fun DashboardPage(
     onRefreshSms: () -> Unit,
     onEdit: (ExpenseEntity) -> Unit
 ) {
+    // Dashboard spending is scoped to the current calendar month.
+    val monthStart = java.util.Calendar.getInstance().apply {
+        set(java.util.Calendar.DAY_OF_MONTH, 1)
+        set(java.util.Calendar.HOUR_OF_DAY, 0)
+        set(java.util.Calendar.MINUTE, 0)
+        set(java.util.Calendar.SECOND, 0)
+        set(java.util.Calendar.MILLISECOND, 0)
+    }
+    val monthStartMillis = monthStart.timeInMillis
+    val nextMonthStartMillis = (monthStart.clone() as java.util.Calendar).apply {
+        add(java.util.Calendar.MONTH, 1)
+    }.timeInMillis
+    val monthTransactions = items.filter {
+        it.transactionDate >= monthStartMillis && it.transactionDate < nextMonthStartMillis
+    }
+    val monthIncome = monthTransactions
+        .filter { it.transactionType.equals("INCOME", ignoreCase = true) }
+        .sumOf { it.amount }
+    val monthSpent = monthTransactions
+        .filter { it.transactionType.equals("EXPENSE", ignoreCase = true) }
+        .sumOf { it.amount }
+    val monthNetFlow = monthIncome - monthSpent
+    val monthLabel = SimpleDateFormat("MMMM yyyy", Locale.getDefault()).format(Date())
+
     LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 90.dp)) {
         item {
             Row(
@@ -977,7 +1002,7 @@ private fun DashboardPage(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Refresh,
-                        contentDescription = "Refresh SMS from the past 24 hours",
+                        contentDescription = "Refresh SMS transactions",
                         tint = Purple
                     )
                 }
@@ -986,31 +1011,39 @@ private fun DashboardPage(
         item {
             Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(24.dp)) {
                 Column(Modifier.fillMaxWidth().padding(20.dp)) {
-                    Text("NET CASH FLOW", color = Muted, fontFamily = LuxurySerif, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.1.sp)
                     Text(
-                        "₹${money(income - total)}",
-                        color = Ink,
+                        "TOTAL SPENT THIS MONTH",
+                        color = Muted,
+                        fontFamily = LuxurySerif,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        letterSpacing = 1.1.sp
+                    )
+                    Text(
+                        "₹${money(monthSpent)}",
+                        color = Coral,
                         fontFamily = LuxurySerif,
                         fontSize = 38.sp,
                         lineHeight = 44.sp,
                         fontWeight = FontWeight.Medium
                     )
+                    Text(monthLabel, color = Muted, fontFamily = LuxurySerif, fontSize = 11.sp)
                     Spacer(Modifier.height(12.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        SummaryMetric("Income", income, Green)
-                        SummaryMetric("Expenses", total, Coral)
-                        SummaryMetric("Savings", income - total, Purple)
+                        SummaryMetric("Income", monthIncome, Green)
+                        SummaryMetric("Transactions", monthTransactions.size.toDouble(), Ink, isCount = true)
+                        SummaryMetric("Net flow", monthNetFlow, if (monthNetFlow >= 0) Green else Coral)
                     }
                 }
             }
         }
         item { SectionTitle("Spending trend") }
-        item { TrendBars(items) }
+        item { TrendBars(monthTransactions) }
         item { SectionTitle("Budget progress") }
         if (budgets.isEmpty()) item { Text("No budgets yet. Open Budgets to create one.", color = Muted) }
         items(budgets.take(4)) { budget ->
-            val spent = items.filter {
-                it.transactionType == "EXPENSE" &&
+            val spent = monthTransactions.filter {
+                it.transactionType.equals("EXPENSE", ignoreCase = true) &&
                         (budget.category == "Overall" || it.category == budget.category)
             }.sumOf { it.amount }
             BudgetProgress(budget.category, spent, budget.amount)
@@ -1025,18 +1058,10 @@ private fun DashboardPage(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Default.Sms,
-                            contentDescription = null,
-                            tint = Purple
-                        )
+                        Icon(imageVector = Icons.Default.Sms, contentDescription = null, tint = Purple)
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
-                            Text(
-                                "Auto-detect expenses from SMS",
-                                color = Ink,
-                                fontWeight = FontWeight.Bold
-                            )
+                            Text("Auto-detect expenses from SMS", color = Ink, fontWeight = FontWeight.Bold)
                             Text(
                                 "Scan bank and UPI messages from a selected date range",
                                 color = Muted,
@@ -1044,10 +1069,7 @@ private fun DashboardPage(
                             )
                         }
                     }
-                    Button(
-                        onClick = { onNavigate("SMS Import") },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
+                    Button(onClick = { onNavigate("SMS Import") }, modifier = Modifier.fillMaxWidth()) {
                         Icon(Icons.Default.Search, contentDescription = null)
                         Spacer(Modifier.width(8.dp))
                         Text("Scan SMS & Detect Expenses")
@@ -1056,18 +1078,24 @@ private fun DashboardPage(
             }
         }
         item { SectionTitle("Recent transactions") }
-        items(items.take(5)) { transaction ->
+        items(items.sortedByDescending { it.transactionDate }.take(5)) { transaction ->
             TransactionRow(transaction, onClick = { onEdit(transaction) })
         }
     }
 }
 
+
 @Composable
-private fun SummaryMetric(label: String, value: Double, color: Color) {
+private fun SummaryMetric(
+    label: String,
+    value: Double,
+    color: Color,
+    isCount: Boolean = false
+) {
     Column {
         Text(label, color = Muted, fontSize = 12.sp)
         Text(
-            "₹${money(value)}",
+            if (isCount) value.toInt().toString() else "₹${money(value)}",
             color = color,
             fontFamily = LuxurySerif,
             fontWeight = FontWeight.Medium,
@@ -1114,7 +1142,7 @@ private fun FilteredSpendingDashboard(
                     color = Color(0xFF2A2D32)
                 ) {
                     Text(
-                        text = "FILTERED VIEW",
+                        text = "THIS MONTH",
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                         fontFamily = LuxurySerif,
                         fontSize = 9.sp,
@@ -1135,7 +1163,7 @@ private fun FilteredSpendingDashboard(
             )
 
             Text(
-                text = "$expenseCount expense${if (expenseCount == 1) "" else "s"} · Based on $transactionCount matching transaction${if (transactionCount == 1) "" else "s"}",
+                text = "$expenseCount expense${if (expenseCount == 1) "" else "s"} · $transactionCount transaction${if (transactionCount == 1) "" else "s"} this month",
                 fontFamily = LuxurySerif,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Normal,
@@ -1244,17 +1272,36 @@ private fun TransactionsPage(
         }
         .sortedByDescending { it.transactionDate }
 
-    // These totals are calculated from the final filtered list, so the dashboard
-    // automatically updates when search, category, type, or date filters change.
-    val filteredExpenseTotal = filtered
+    // The Transactions summary card always reports the current calendar month,
+    // independently of the search/category/date filters applied to the list below.
+    val monthStartMillis = remember {
+        java.util.Calendar.getInstance().apply {
+            set(java.util.Calendar.DAY_OF_MONTH, 1)
+            set(java.util.Calendar.HOUR_OF_DAY, 0)
+            set(java.util.Calendar.MINUTE, 0)
+            set(java.util.Calendar.SECOND, 0)
+            set(java.util.Calendar.MILLISECOND, 0)
+        }.timeInMillis
+    }
+    val nextMonthStartMillis = remember(monthStartMillis) {
+        java.util.Calendar.getInstance().apply {
+            timeInMillis = monthStartMillis
+            add(java.util.Calendar.MONTH, 1)
+        }.timeInMillis
+    }
+    val currentMonthTransactions = items.filter { txn ->
+        txn.transactionDate >= monthStartMillis && txn.transactionDate < nextMonthStartMillis
+    }
+    val filteredExpenseTotal = currentMonthTransactions
         .filter { it.transactionType.equals("EXPENSE", ignoreCase = true) }
         .sumOf { it.amount }
-    val filteredIncomeTotal = filtered
+    val filteredIncomeTotal = currentMonthTransactions
         .filter { it.transactionType.equals("INCOME", ignoreCase = true) }
         .sumOf { it.amount }
-    val filteredExpenseCount = filtered.count {
+    val filteredExpenseCount = currentMonthTransactions.count {
         it.transactionType.equals("EXPENSE", ignoreCase = true)
     }
+    val currentMonthTransactionCount = currentMonthTransactions.size
 
     LazyColumn(
         modifier = Modifier
@@ -1369,7 +1416,7 @@ private fun TransactionsPage(
                 FilteredSpendingDashboard(
                     totalSpent = filteredExpenseTotal,
                     totalIncome = filteredIncomeTotal,
-                    transactionCount = filtered.size,
+                    transactionCount = currentMonthTransactionCount,
                     expenseCount = filteredExpenseCount
                 )
             }
@@ -1995,22 +2042,22 @@ private fun TransactionRow(
         ) {
             Text(
                 merchant,
-                fontFamily = LuxurySerif, fontSize = 13.sp, lineHeight = 18.sp,
+                fontFamily = FontFamily.Monospace, fontSize = 12.sp, lineHeight = 18.sp,
                 fontWeight = FontWeight.SemiBold, color = Color(0xFF171717),
                 maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
             )
             Text(
                 detail,
-                fontFamily = LuxurySerif, fontSize = 10.sp, lineHeight = 14.sp,
+                fontFamily = FontFamily.Monospace, fontSize = 10.sp, lineHeight = 14.sp,
                 fontWeight = FontWeight.Normal, color = Color(0xFF858585),
                 maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
             )
         }
         Text(
             text = (if (isIncome) "+ " else "− ") + "₹${money(item.amount)}",
-            fontFamily = LuxurySerif, fontSize = 13.sp, lineHeight = 18.sp,
+            fontFamily = FontFamily.Monospace, fontSize = 12.sp, lineHeight = 18.sp,
             fontWeight = FontWeight.Medium,
-            color = if (isIncome) Color(0xFF168153) else Color(0xFF222222),
+            color = if (isIncome) Green else Coral,
             maxLines = 1
         )
     }
@@ -2757,3 +2804,4 @@ private fun SectionTitle(text: String) {
 }
 
 private fun money(value: Double): String = String.format(Locale.US, "%,.2f", value)
+

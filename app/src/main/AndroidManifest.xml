@@ -14,9 +14,11 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
+        android:label="@string/app_name"
         android:allowBackup="false"
-        android:label="SmartExpenseTracker"
         android:supportsRtl="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <!-- Automatic Incoming SMS Receiver -->
