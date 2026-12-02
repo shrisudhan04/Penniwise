@@ -95,6 +95,9 @@ int drawable notification_template_icon_bg 0x7f050012
 int drawable notification_template_icon_low_bg 0x7f050013
 int drawable notification_tile_bg 0x7f050014
 int drawable notify_panel_notification_icon_bg 0x7f050015
+int drawable pennywise_notification_bg 0x7f050016
+int drawable pennywise_notification_icon_bg 0x7f050017
+int drawable pennywise_notification_inner 0x7f050018
 int font cormorant_medium 0x7f060000
 int font cormorant_regular 0x7f060001
 int font cormorant_semibold 0x7f060002

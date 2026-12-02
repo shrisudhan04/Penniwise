@@ -4,6 +4,9 @@ color ic_launcher_background
 drawable notification_inner_card
 drawable notification_navy_card
 drawable notification_symbol_bg
+drawable pennywise_notification_bg
+drawable pennywise_notification_icon_bg
+drawable pennywise_notification_inner
 font cormorant_medium
 font cormorant_regular
 font cormorant_semibold

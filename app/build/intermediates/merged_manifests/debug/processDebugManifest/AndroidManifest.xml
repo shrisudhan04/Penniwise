@@ -8,16 +8,12 @@
         android:minSdkVersion="26"
         android:targetSdkVersion="28" />
 
-    <!-- Device features -->
     <uses-feature
         android:name="android.hardware.telephony"
         android:required="false" />
 
-    <!-- SMS permissions -->
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.READ_SMS" />
-
-    <!-- Notification permission (Android 13+) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -41,10 +37,8 @@
         android:supportsRtl="true"
         android:testOnly="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar" >
-
-        <!-- Automatic Incoming SMS Receiver -->
         <receiver
-            android:name="com.smartexpensetracker.IncomingSmsReceiver"
+            android:name="com.smartexpensetracker.BankSmsReceiver"
             android:enabled="true"
             android:exported="true"
             android:permission="android.permission.BROADCAST_SMS" >
@@ -53,7 +47,6 @@
             </intent-filter>
         </receiver>
 
-        <!-- Main Activity -->
         <activity
             android:name="com.smartexpensetracker.MainActivity"
             android:exported="true" >

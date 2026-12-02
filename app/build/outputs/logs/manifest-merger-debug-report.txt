@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:2:1-51:12
-INJECTED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:2:1-51:12
-INJECTED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:2:1-51:12
-INJECTED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:2:1-51:12
+ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:2:1-40:12
+INJECTED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:2:1-40:12
+INJECTED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:2:1-40:12
+INJECTED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:2:1-40:12
 MERGED from [androidx.navigation:navigation-common:2.8.5] C:\Users\ShriSudhanBoobathi\.gradle\caches\9.3.0\transforms\7b13c9cc9ab61bad2656db02ee25ceb8\workspace\transformed\navigation-common-2.8.5\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.navigation:navigation-runtime:2.8.5] C:\Users\ShriSudhanBoobathi\.gradle\caches\9.3.0\transforms\39b241222918bdff792c23fd055ca18d\workspace\transformed\navigation-runtime-2.8.5\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.navigation:navigation-common-ktx:2.8.5] C:\Users\ShriSudhanBoobathi\.gradle\caches\9.3.0\transforms\9998d8f3401b11ac03d75a08f5b0ecc7\workspace\transformed\navigation-common-ktx-2.8.5\AndroidManifest.xml:2:1-7:12
@@ -75,26 +75,26 @@ MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\ShriSud
 	xmlns:android
 		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:2:11-69
 uses-feature#android.hardware.telephony
-ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:5:5-7:36
+ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:4:5-6:36
 	android:required
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:7:9-33
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:6:9-33
 	android:name
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:6:9-50
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:5:9-50
 uses-permission#android.permission.RECEIVE_SMS
-ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:10:5-70
+ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:8:5-70
 	android:name
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:10:22-67
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:8:22-67
 uses-permission#android.permission.READ_SMS
-ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:11:5-67
+ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:9:5-67
 	android:name
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:11:22-64
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:9:22-64
 uses-permission#android.permission.POST_NOTIFICATIONS
-ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:14:5-77
+ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:10:5-77
 	android:name
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:14:22-74
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:10:22-74
 application
-ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:16:5-49:19
-INJECTED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:16:5-49:19
+ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:12:5-39:19
+INJECTED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:12:5-39:19
 MERGED from [androidx.compose.ui:ui-tooling-android:1.7.6] C:\Users\ShriSudhanBoobathi\.gradle\caches\9.3.0\transforms\58daf479c896c06bc056779c5d9a2ccd\workspace\transformed\ui-tooling-release\AndroidManifest.xml:22:5-26:19
 MERGED from [androidx.compose.ui:ui-tooling-android:1.7.6] C:\Users\ShriSudhanBoobathi\.gradle\caches\9.3.0\transforms\58daf479c896c06bc056779c5d9a2ccd\workspace\transformed\ui-tooling-release\AndroidManifest.xml:22:5-26:19
 MERGED from [androidx.work:work-runtime:2.10.0] C:\Users\ShriSudhanBoobathi\.gradle\caches\9.3.0\transforms\1063a3c92591a8c322ce0fa0374c42dc\workspace\transformed\work-runtime-2.10.0\AndroidManifest.xml:28:5-143:19
@@ -118,49 +118,49 @@ MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Sh
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.15.0] C:\Users\ShriSudhanBoobathi\.gradle\caches\9.3.0\transforms\c4b8145bad310f05ffe55b433fc50e45\workspace\transformed\core-1.15.0\AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:19:9-35
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:15:9-35
 	android:label
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:17:9-41
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:13:9-41
 	android:roundIcon
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:21:9-54
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:17:9-54
 	android:icon
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:20:9-43
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:16:9-43
 	android:allowBackup
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:18:9-36
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:14:9-36
 	android:theme
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:22:9-72
-receiver#com.smartexpensetracker.IncomingSmsReceiver
-ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:25:9-35:20
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:18:9-72
+receiver#com.smartexpensetracker.BankSmsReceiver
+ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:20:9-28:20
 	android:enabled
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:27:13-35
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:22:13-35
 	android:exported
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:28:13-36
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:23:13-36
 	android:permission
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:29:13-66
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:24:13-66
 	android:name
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:26:13-48
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:21:13-44
 intent-filter#action:name:android.provider.Telephony.SMS_RECEIVED
-ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:31:13-33:29
+ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:25:13-27:29
 action#android.provider.Telephony.SMS_RECEIVED
-ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:32:17-82
+ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:26:17-82
 	android:name
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:32:25-79
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:26:25-79
 activity#com.smartexpensetracker.MainActivity
-ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:38:9-47:20
+ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:30:9-37:20
 	android:exported
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:40:13-36
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:32:13-36
 	android:name
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:39:13-41
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:31:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:42:13-45:29
+ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:33:13-36:29
 action#android.intent.action.MAIN
-ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:43:17-69
+ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:34:17-69
 	android:name
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:43:25-66
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:34:25-66
 category#android.intent.category.LAUNCHER
-ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:44:17-77
+ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:35:17-77
 	android:name
-		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:44:27-74
+		ADDED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml:35:27-74
 uses-sdk
 INJECTED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\Users\ShriSudhanBoobathi\OneDrive - Rapiddata technologies\Desktop\Pennywise\Penniwise\app\src\main\AndroidManifest.xml

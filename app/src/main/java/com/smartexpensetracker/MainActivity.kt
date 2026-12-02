@@ -296,12 +296,12 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                     horizontalArrangement = Arrangement.SpaceEvenly,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    listOf("Home", "Transactions", "Analytics", "Budgets").forEach { destination ->
+                    listOf("Home", "Transactions", "Analytics", "Settings").forEach { destination ->
                         val icon = when (destination) {
                             "Home"         -> Icons.Default.Home
                             "Transactions" -> Icons.AutoMirrored.Filled.ReceiptLong
                             "Analytics"    -> Icons.Default.BarChart
-                            else           -> Icons.Default.AccountBalanceWallet
+                            else           -> Icons.Default.Settings
                         }
                         val selected = page == destination
                         Box(
@@ -443,7 +443,8 @@ private fun TrackerApp(db: ExpenseDatabase, activity: ComponentActivity) {
                         }
                     })
                 "Settings" -> SettingsPage(
-                    smsEnabled,
+                    sms = smsEnabled,
+                    context = activity,
                     onSms = { page = "SMS Import" },
                     onCsv = { exportCsv(activity, transactions) }
                 )
@@ -1163,7 +1164,7 @@ private fun FilteredSpendingDashboard(
             )
 
             Text(
-                text = "$expenseCount expense${if (expenseCount == 1) "" else "s"} · $transactionCount transaction${if (transactionCount == 1) "" else "s"} this month",
+                text = "$expenseCount expense${if (expenseCount == 1) "" else "s"} · $transactionCount filtered transaction${if (transactionCount == 1) "" else "s"}",
                 fontFamily = LuxurySerif,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Normal,
@@ -1247,7 +1248,28 @@ private fun TransactionsPage(
             .distinctBy { it.lowercase(Locale.getDefault()) }
     }
 
-    val filtered: List<ExpenseEntity> = items
+    // Keep the list restricted to the current month, then calculate the dashboard
+    // from the exact same filtered list shown below (search/category/type/date).
+    val monthStartMillis = remember {
+        java.util.Calendar.getInstance().apply {
+            set(java.util.Calendar.DAY_OF_MONTH, 1)
+            set(java.util.Calendar.HOUR_OF_DAY, 0)
+            set(java.util.Calendar.MINUTE, 0)
+            set(java.util.Calendar.SECOND, 0)
+            set(java.util.Calendar.MILLISECOND, 0)
+        }.timeInMillis
+    }
+    val nextMonthStartMillis = remember(monthStartMillis) {
+        java.util.Calendar.getInstance().apply {
+            timeInMillis = monthStartMillis
+            add(java.util.Calendar.MONTH, 1)
+        }.timeInMillis
+    }
+    val currentMonthTransactions = items.filter { txn ->
+        txn.transactionDate >= monthStartMillis && txn.transactionDate < nextMonthStartMillis
+    }
+
+    val filtered: List<ExpenseEntity> = currentMonthTransactions
         .filter { txn ->
             val query = search.trim()
             query.isEmpty() ||
@@ -1272,36 +1294,16 @@ private fun TransactionsPage(
         }
         .sortedByDescending { it.transactionDate }
 
-    // The Transactions summary card always reports the current calendar month,
-    // independently of the search/category/date filters applied to the list below.
-    val monthStartMillis = remember {
-        java.util.Calendar.getInstance().apply {
-            set(java.util.Calendar.DAY_OF_MONTH, 1)
-            set(java.util.Calendar.HOUR_OF_DAY, 0)
-            set(java.util.Calendar.MINUTE, 0)
-            set(java.util.Calendar.SECOND, 0)
-            set(java.util.Calendar.MILLISECOND, 0)
-        }.timeInMillis
-    }
-    val nextMonthStartMillis = remember(monthStartMillis) {
-        java.util.Calendar.getInstance().apply {
-            timeInMillis = monthStartMillis
-            add(java.util.Calendar.MONTH, 1)
-        }.timeInMillis
-    }
-    val currentMonthTransactions = items.filter { txn ->
-        txn.transactionDate >= monthStartMillis && txn.transactionDate < nextMonthStartMillis
-    }
-    val filteredExpenseTotal = currentMonthTransactions
+    val filteredExpenseTotal = filtered
         .filter { it.transactionType.equals("EXPENSE", ignoreCase = true) }
         .sumOf { it.amount }
-    val filteredIncomeTotal = currentMonthTransactions
+    val filteredIncomeTotal = filtered
         .filter { it.transactionType.equals("INCOME", ignoreCase = true) }
         .sumOf { it.amount }
-    val filteredExpenseCount = currentMonthTransactions.count {
+    val filteredExpenseCount = filtered.count {
         it.transactionType.equals("EXPENSE", ignoreCase = true)
     }
-    val currentMonthTransactionCount = currentMonthTransactions.size
+    val filteredTransactionCount = filtered.size
 
     LazyColumn(
         modifier = Modifier
@@ -1416,7 +1418,7 @@ private fun TransactionsPage(
                 FilteredSpendingDashboard(
                     totalSpent = filteredExpenseTotal,
                     totalIncome = filteredIncomeTotal,
-                    transactionCount = currentMonthTransactionCount,
+                    transactionCount = filteredTransactionCount,
                     expenseCount = filteredExpenseCount
                 )
             }
@@ -2451,18 +2453,91 @@ private fun SmsPage(enabled: Boolean, onScan: () -> Unit, onToggle: () -> Unit) 
 }
 
 @Composable
-private fun SettingsPage(sms: Boolean, onSms: () -> Unit, onCsv: () -> Unit) {
+private fun SettingsPage(
+    sms: Boolean,
+    context: Context,
+    onSms: () -> Unit,
+    onCsv: () -> Unit
+) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Settings", color = Ink, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+
         Card(colors = CardDefaults.cardColors(containerColor = Panel)) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(
+                Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
                 Text("Privacy & local data", color = Ink, fontWeight = FontWeight.Bold)
-                Text("Expense records are stored in the local app database.", color = Muted)
-                OutlinedButton(onClick = onSms, modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    "Expense records are stored in the local app database.",
+                    color = Muted
+                )
+
+                OutlinedButton(
+                    onClick = onSms,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     Text(if (sms) "Manage SMS tracking" else "Enable SMS tracking")
                 }
-                Button(onClick = onCsv, modifier = Modifier.fillMaxWidth()) {
-                    Icon(imageVector = Icons.Default.FileDownload, contentDescription = null)
+
+                // Sends a sample local notification without reading or saving an SMS
+                // and without inserting a test transaction into the Room database.
+                OutlinedButton(
+                    onClick = {
+                        val notificationPermissionGranted =
+                            Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                                    ContextCompat.checkSelfPermission(
+                                        context,
+                                        Manifest.permission.POST_NOTIFICATIONS
+                                    ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+
+                        if (!notificationPermissionGranted) {
+                            Toast.makeText(
+                                context,
+                                "Allow Pennywise notifications in Android Settings, then try again.",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        } else {
+                            val now = System.currentTimeMillis()
+                            val testTransaction = ExpenseEntity(
+                                amount = 150.0,
+                                merchant = "Test Merchant",
+                                receiver = "Test Merchant",
+                                category = "Shopping",
+                                transactionType = "EXPENSE",
+                                paymentMethod = "Test Notification",
+                                bankName = "PENNYWISE TEST",
+                                transactionDate = now,
+                                smsHash = "pennywise_test_notification_$now",
+                                notes = "Sample notification only",
+                                manuallyAdded = true
+                            )
+                            showTransactionNotification(context, testTransaction)
+                            Toast.makeText(
+                                context,
+                                "Test notification sent.",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.NotificationsActive,
+                        contentDescription = null
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text("Test Notification")
+                }
+
+                Button(
+                    onClick = onCsv,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.FileDownload,
+                        contentDescription = null
+                    )
                     Spacer(Modifier.width(8.dp))
                     Text("Export transactions CSV")
                 }
@@ -2589,8 +2664,17 @@ private fun showTransactionNotification(context: Context, item: ExpenseEntity) {
         setTextColor(R.id.notification_symbol, amountColor)
     }
 
+    // Use Pennywise launcher artwork for the notification identity. Android renders
+    // the small status-bar icon as a monochrome/tinted glyph; the large icon keeps
+    // the full app artwork in the notification shade.
+    val pennywiseAppIcon = android.graphics.BitmapFactory.decodeResource(
+        context.resources,
+        R.mipmap.ic_launcher
+    )
+
     val notification = NotificationCompat.Builder(context, TRANSACTION_NOTIFICATION_CHANNEL_ID)
-        .setSmallIcon(android.R.drawable.stat_notify_more)
+        .setSmallIcon(R.mipmap.ic_launcher)
+        .setLargeIcon(pennywiseAppIcon)
         .setContentTitle(title)
         .setContentText("$message $transactionName $amountText")
         .setCustomContentView(compactView)
@@ -2804,4 +2888,3 @@ private fun SectionTitle(text: String) {
 }
 
 private fun money(value: Double): String = String.format(Locale.US, "%,.2f", value)
-

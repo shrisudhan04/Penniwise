@@ -96,6 +96,9 @@ drawable notification_template_icon_bg
 drawable notification_template_icon_low_bg
 drawable notification_tile_bg
 drawable notify_panel_notification_icon_bg
+drawable pennywise_notification_bg
+drawable pennywise_notification_icon_bg
+drawable pennywise_notification_inner
 font cormorant_medium
 font cormorant_regular
 font cormorant_semibold
